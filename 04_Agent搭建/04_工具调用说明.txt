@@ -1,0 +1,35 @@
+# 04_工具调用说明.txt
+
+标注：个人项目 / 模拟数据 / 沙盒验证
+数据源：04_Agent搭建/mock_data.json（14个虚构订单，不含真实 PII）
+调用原则：仅在会话已确认有效订单号后调用；不猜单号、不复用其他会话订单号。
+
+## 工具1：query_order
+- 功能：查询模拟订单基础信息。
+- 入参：{"order_id": "ORD2026120001"}（正则 ^ORD\d{10}$）。
+- 返回：{"order_id", "user_id", "masked_phone", "item", "amount", "status", "paid_at", "shipped_at", "signed_at", "tracking_no", "carrier", "has_freight_insurance", "logistics_nodes", "refund"}；不存在返回 null。
+- 用途：高价值订单规则 R-06 判定、订单基础信息答复。
+
+## 工具2：query_logistics
+- 功能：查询模拟物流节点。
+- 入参：{"order_id": "ORD2026120003"}。
+- 返回：{"order_id", "status", "carrier", "tracking_no", "signed_at", "nodes": [{"time", "desc"}]}；不存在返回 null。
+- 异常分支：status="物流停滞"（如 ORD2026120013）→ 触发 R-10 转人工核实丢件。
+
+## 工具3：query_refund
+- 功能：查询模拟退款进度。
+- 入参：{"order_id": "ORD2026120006"}。
+- 返回：{"order_id", "refund": {"status", "amount", "initiated_at", "channel", "expected"}}；不存在返回 null。
+- 异常分支：refund.status="退款失败"（如 ORD2026120009）→ 触发 R-10 转人工核查原支付账户。
+
+## 错误处理
+| 情况 | 处理 | 规则编号 |
+|---|---|---|
+| 缺订单号 | 追问一次并给出格式示例（最多2次） | R-13 |
+| 订单号不存在（第1次） | 提示核对，不建单 | - |
+| 订单号连续不存在2次 | 转人工 | R-10 |
+| 工具返回异常状态（退款失败/物流停滞） | 如实告知并转人工 | R-10 |
+| 工具抛异常 | 兜底并转人工，记录错误 | R-10 |
+
+## Coze / Dify 插件映射
+将以上 3 个工具配置为 HTTP 插件或代码节点，入参 order_id 由工作流从用户消息正则提取；返回字段保持不变；null/异常分支按上表连转人工节点。

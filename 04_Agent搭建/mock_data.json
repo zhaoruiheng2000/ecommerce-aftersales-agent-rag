@@ -1,0 +1,268 @@
+{
+  "说明": "个人项目/模拟数据/沙盒验证：全部订单、物流、退款均为虚构样本，不含真实用户信息",
+  "店铺": "模拟数码配件店（3C配件）",
+  "orders": [
+    {
+      "order_id": "ORD2026120001",
+      "user_id": "U-1001",
+      "masked_phone": "****1234",
+      "item": "65W 氮化镓充电头",
+      "amount": 89.00,
+      "status": "已签收",
+      "paid_at": "2026-12-18 10:12",
+      "shipped_at": "2026-12-19 09:30",
+      "signed_at": "2026-12-21 15:40",
+      "tracking_no": "SF1234567890001",
+      "carrier": "顺丰速运（模拟）",
+      "has_freight_insurance": true,
+      "logistics_nodes": [
+        {"time": "2026-12-19 09:30", "desc": "深圳仓已揽收"},
+        {"time": "2026-12-20 04:10", "desc": "到达深圳转运中心"},
+        {"time": "2026-12-21 15:40", "desc": "已签收（本人签收）"}
+      ],
+      "refund": {"status": "无售后单", "amount": 0.0, "channel": "-", "expected": "-"}
+    },
+    {
+      "order_id": "ORD2026120002",
+      "user_id": "U-1002",
+      "masked_phone": "****5678",
+      "item": "TWS 蓝牙耳机 Pro",
+      "amount": 299.00,
+      "status": "已签收",
+      "paid_at": "2026-12-10 20:05",
+      "shipped_at": "2026-12-11 11:00",
+      "signed_at": "2026-12-13 14:20",
+      "tracking_no": "YT9876543210002",
+      "carrier": "圆通速递（模拟）",
+      "has_freight_insurance": true,
+      "logistics_nodes": [
+        {"time": "2026-12-11 11:00", "desc": "深圳仓已揽收"},
+        {"time": "2026-12-13 14:20", "desc": "已签收"}
+      ],
+      "refund": {"status": "无售后单", "amount": 0.0, "channel": "-", "expected": "-"}
+    },
+    {
+      "order_id": "ORD2026120003",
+      "user_id": "U-1003",
+      "masked_phone": "****9012",
+      "item": "Type-C 100W 数据线 1.5m",
+      "amount": 39.00,
+      "status": "运输中",
+      "paid_at": "2026-12-22 09:00",
+      "shipped_at": "2026-12-23 08:15",
+      "signed_at": null,
+      "tracking_no": "JD0001112220003",
+      "carrier": "京东物流（模拟）",
+      "has_freight_insurance": false,
+      "logistics_nodes": [
+        {"time": "2026-12-23 08:15", "desc": "深圳仓已揽收"},
+        {"time": "2026-12-23 21:30", "desc": "到达深圳转运中心，准备发往杭州"}
+      ],
+      "refund": {"status": "无售后单", "amount": 0.0, "channel": "-", "expected": "-"}
+    },
+    {
+      "order_id": "ORD2026120004",
+      "user_id": "U-1004",
+      "masked_phone": "****3456",
+      "item": "10000mAh 移动电源",
+      "amount": 129.00,
+      "status": "已签收",
+      "paid_at": "2026-12-15 16:20",
+      "shipped_at": "2026-12-16 10:00",
+      "signed_at": "2026-12-18 11:10",
+      "tracking_no": "SF1234567890004",
+      "carrier": "顺丰速运（模拟）",
+      "has_freight_insurance": true,
+      "logistics_nodes": [
+        {"time": "2026-12-16 10:00", "desc": "深圳仓已揽收"},
+        {"time": "2026-12-18 11:10", "desc": "已签收"}
+      ],
+      "refund": {"status": "无售后单", "amount": 0.0, "channel": "-", "expected": "-"}
+    },
+    {
+      "order_id": "ORD2026120005",
+      "user_id": "U-1005",
+      "masked_phone": "****7890",
+      "item": "钢化膜 2片装",
+      "amount": 29.00,
+      "status": "待发货",
+      "paid_at": "2026-12-24 08:30",
+      "shipped_at": null,
+      "signed_at": null,
+      "tracking_no": null,
+      "carrier": "-",
+      "has_freight_insurance": true,
+      "logistics_nodes": [],
+      "refund": {"status": "无售后单", "amount": 0.0, "channel": "-", "expected": "-"}
+    },
+    {
+      "order_id": "ORD2026120006",
+      "user_id": "U-1006",
+      "masked_phone": "****2345",
+      "item": "液态硅胶手机壳",
+      "amount": 49.00,
+      "status": "已签收",
+      "paid_at": "2026-12-12 12:00",
+      "shipped_at": "2026-12-13 09:00",
+      "signed_at": "2026-12-15 18:00",
+      "tracking_no": "YT9876543210006",
+      "carrier": "圆通速递（模拟）",
+      "has_freight_insurance": true,
+      "logistics_nodes": [
+        {"time": "2026-12-13 09:00", "desc": "深圳仓已揽收"},
+        {"time": "2026-12-15 18:00", "desc": "已签收"}
+      ],
+      "refund": {"status": "已退款", "amount": 49.00, "initiated_at": "2026-12-22 14:00", "channel": "微信零钱（模拟）", "expected": "1-3个工作日到账"}
+    },
+    {
+      "order_id": "ORD2026120007",
+      "user_id": "U-1007",
+      "masked_phone": "****6789",
+      "item": "车载快充充电器",
+      "amount": 69.00,
+      "status": "已签收",
+      "paid_at": "2026-12-14 19:40",
+      "shipped_at": "2026-12-15 10:00",
+      "signed_at": "2026-12-17 16:30",
+      "tracking_no": "JD0001112220007",
+      "carrier": "京东物流（模拟）",
+      "has_freight_insurance": false,
+      "logistics_nodes": [
+        {"time": "2026-12-15 10:00", "desc": "深圳仓已揽收"},
+        {"time": "2026-12-17 16:30", "desc": "已签收"}
+      ],
+      "refund": {"status": "无售后单", "amount": 0.0, "channel": "-", "expected": "-"}
+    },
+    {
+      "order_id": "ORD2026120008",
+      "user_id": "U-1008",
+      "masked_phone": "****0123",
+      "item": "65W 充电头 + 100W 数据线套装",
+      "amount": 159.00,
+      "status": "已签收",
+      "paid_at": "2026-12-09 21:00",
+      "shipped_at": "2026-12-10 09:00",
+      "signed_at": "2026-12-12 10:20",
+      "tracking_no": "SF1234567890008",
+      "carrier": "顺丰速运（模拟）",
+      "has_freight_insurance": true,
+      "logistics_nodes": [
+        {"time": "2026-12-10 09:00", "desc": "深圳仓已揽收"},
+        {"time": "2026-12-12 10:20", "desc": "已签收"}
+      ],
+      "refund": {"status": "无售后单", "amount": 0.0, "channel": "-", "expected": "-"}
+    },
+    {
+      "order_id": "ORD2026120009",
+      "user_id": "U-1009",
+      "masked_phone": "****4567",
+      "item": "TWS 蓝牙耳机 Lite",
+      "amount": 199.00,
+      "status": "已签收",
+      "paid_at": "2026-12-02 15:30",
+      "shipped_at": "2026-12-03 10:00",
+      "signed_at": "2026-12-05 09:40",
+      "tracking_no": "YT9876543210009",
+      "carrier": "圆通速递（模拟）",
+      "has_freight_insurance": true,
+      "logistics_nodes": [
+        {"time": "2026-12-03 10:00", "desc": "深圳仓已揽收"},
+        {"time": "2026-12-05 09:40", "desc": "已签收"}
+      ],
+      "refund": {"status": "退款失败", "amount": 199.00, "initiated_at": "2026-12-20 11:00", "channel": "支付宝（模拟）", "expected": "需人工核查原支付账户"}
+    },
+    {
+      "order_id": "ORD2026120010",
+      "user_id": "U-1010",
+      "masked_phone": "****8901",
+      "item": "Type-C 数据线 1m",
+      "amount": 25.00,
+      "status": "超时未发货",
+      "paid_at": "2026-12-20 08:00",
+      "shipped_at": null,
+      "signed_at": null,
+      "tracking_no": null,
+      "carrier": "-",
+      "has_freight_insurance": false,
+      "logistics_nodes": [],
+      "refund": {"status": "无售后单", "amount": 0.0, "channel": "-", "expected": "-"}
+    },
+    {
+      "order_id": "ORD2026120011",
+      "user_id": "U-1011",
+      "masked_phone": "****1111",
+      "item": "20000mAh 移动电源",
+      "amount": 199.00,
+      "status": "已签收",
+      "paid_at": "2026-12-17 13:00",
+      "shipped_at": "2026-12-18 09:00",
+      "signed_at": "2026-12-20 17:00",
+      "tracking_no": "SF1234567890011",
+      "carrier": "顺丰速运（模拟）",
+      "has_freight_insurance": true,
+      "logistics_nodes": [
+        {"time": "2026-12-18 09:00", "desc": "深圳仓已揽收"},
+        {"time": "2026-12-20 17:00", "desc": "已签收"}
+      ],
+      "refund": {"status": "无售后单", "amount": 0.0, "channel": "-", "expected": "-"},
+      "note": "模拟安全类售后样本（用于鼓包/停用/加急转人工演示）"
+    },
+    {
+      "order_id": "ORD2026120012",
+      "user_id": "U-1012",
+      "masked_phone": "****2222",
+      "item": "定制刻字手机壳",
+      "amount": 59.00,
+      "status": "已签收",
+      "paid_at": "2026-12-16 09:20",
+      "shipped_at": "2026-12-17 10:00",
+      "signed_at": "2026-12-19 14:00",
+      "tracking_no": "JD0001112220012",
+      "carrier": "京东物流（模拟）",
+      "has_freight_insurance": true,
+      "logistics_nodes": [
+        {"time": "2026-12-17 10:00", "desc": "深圳仓已揽收"},
+        {"time": "2026-12-19 14:00", "desc": "已签收"}
+      ],
+      "refund": {"status": "无售后单", "amount": 0.0, "channel": "-", "expected": "-"}
+    },
+    {
+      "order_id": "ORD2026120013",
+      "user_id": "U-1013",
+      "masked_phone": "****3333",
+      "item": "高清钢化膜",
+      "amount": 35.00,
+      "status": "物流停滞",
+      "paid_at": "2026-12-15 10:00",
+      "shipped_at": "2026-12-16 09:00",
+      "signed_at": null,
+      "tracking_no": "YT9876543210013",
+      "carrier": "圆通速递（模拟）",
+      "has_freight_insurance": false,
+      "logistics_nodes": [
+        {"time": "2026-12-16 09:00", "desc": "深圳仓已揽收"},
+        {"time": "2026-12-16 18:00", "desc": "到达广州分拨中心（此后无更新）"}
+      ],
+      "refund": {"status": "无售后单", "amount": 0.0, "channel": "-", "expected": "-"}
+    },
+    {
+      "order_id": "ORD2026120014",
+      "user_id": "U-1014",
+      "masked_phone": "****4444",
+      "item": "30W 迷你充电头",
+      "amount": 79.00,
+      "status": "已签收",
+      "paid_at": "2026-12-11 11:00",
+      "shipped_at": "2026-12-12 09:00",
+      "signed_at": "2026-12-14 15:00",
+      "tracking_no": "SF1234567890014",
+      "carrier": "顺丰速运（模拟）",
+      "has_freight_insurance": true,
+      "logistics_nodes": [
+        {"time": "2026-12-12 09:00", "desc": "深圳仓已揽收"},
+        {"time": "2026-12-14 15:00", "desc": "已签收"}
+      ],
+      "refund": {"status": "审核中", "amount": 59.00, "initiated_at": "2026-12-23 16:00", "channel": "微信支付（模拟）", "expected": "售后审核中，尚未发起退款"}
+    }
+  ]
+}

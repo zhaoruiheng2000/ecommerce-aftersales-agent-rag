@@ -1,0 +1,27 @@
+# 04_转人工配置.txt
+
+标注：个人项目 / 模拟数据 / 沙盒验证
+规则源：02_PRD/02_转人工规则表.csv（R-01~R-13，13条）
+状态机：02_PRD/02_转人工状态机.txt（SM-HANDOFF-v1.0）
+
+## 一、优先级与执行顺序（先判风险，再答业务）
+1. P0：R-03 安全 > R-02 投诉/法律 > R-04 赔偿/定责 > R-01 情绪威胁
+2. P1：R-05 金额争议 > R-06 高价值订单（模拟阈值100元，配置项 high_value_threshold）
+3. P2：R-07 主动人工 > R-11 敏感信息 > R-12 责任争议 > R-08 连续2次未解决 > R-13 多次缺单号 > R-10 工具/校验失败 > R-09 知识未命中
+
+## 二、触发动作
+- 冻结最近10轮会话快照（脱敏）→ 创建工单 TK-YYYYMMDD-NNNN → 状态 NOTIFIED → 推送人工工作台。
+- 用户侧话术：简短共情或安全提示 + 【转人工工单：TK-XXXX｜规则：R-XX｜状态：NOTIFIED】。
+- 建单后 Bot 停止业务答复。
+
+## 三、状态机与 SLA（模拟配置）
+TRIGGERED → NOTIFIED → CLAIMED → PROCESSING → PENDING_VERIFY → CLOSED（确认/24h超时）
+异常分支：待验证未解决 → PROCESSING（重开计数+1）；任一 SLA 超时 → ESCALATED（值班主管）。
+SLA：通知→认领 30 分钟；认领→方案 4 小时；待验证→关闭 24 小时；P0 全程加急。
+
+## 四、人工工作台操作接口（app.py）
+POST /api/ticket/{ticket_id}/transition，body {"action": "CLAIM|PROCESS|SOLVE|CLOSE|REOPEN|ESCALATE"}。
+状态转移受 02_转人工状态机.txt 约束，非法转移返回 400。
+
+## 五、Coze / Dify 迁移映射
+在流程编排中增加「转人工前置判断」节点：按 P0→P1→P2 顺序走条件分支 → 命中则调用「创建工单」插件并终结 Bot 回复；未命中再进入意图分类与知识库检索节点。

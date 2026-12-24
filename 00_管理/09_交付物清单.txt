@@ -1,0 +1,112 @@
+# 09_交付物清单.txt — 最终交付物与全量文件
+标注：个人项目 / 模拟数据 / 沙盒验证
+路径前缀：D:\国内电商个人项目\01_电商售后客服Agent_转人工闭环\
+
+## 一、最终交付物逐项核对（对应提示词「五、最终交付物」）
+| 序号 | 要求交付物 | 实际路径 |
+|---|---|---|
+| 1 | 00_项目章程.txt | 00_管理/00_项目章程.txt |
+| 2 | 01_售后知识库.csv | 01_调研/01_售后知识库.csv（82条） |
+| 3 | 01_指标口径.txt | 01_调研/01_指标口径.txt（6项指标） |
+| 4 | 02_PRD.md | 02_PRD/02_PRD.md |
+| 5 | 02_转人工状态机.txt | 02_PRD/02_转人工状态机.txt |
+| 6 | 02_转人工规则表.csv | 02_PRD/02_转人工规则表.csv（13条） |
+| 7 | 04_Agent配置与演示脚本 | 04_Agent搭建/04_Agent配置.txt、04_SystemPrompt.txt、04_知识库配置.txt、04_意图列表.csv、04_工具调用说明.txt、04_转人工配置.txt、04_演示脚本.txt（17场景），及 bot_engine.py/app.py/config.json/mock_data.json |
+| 8 | 05_评测集.csv | 05_评测/05_评测集.csv（134条，9字段） |
+| 9 | 05_BadCase迭代记录.csv | 05_评测/05_BadCase迭代记录.csv（45行，3轮） |
+| 10 | 05_评测报告.txt | 05_评测/05_评测报告.txt |
+| 11 | 07_README.md | 07_交付文档/07_README.md |
+| 12 | 07_简历项目写法.txt | 07_交付文档/07_简历项目写法.txt |
+| 13 | 07_面试问答.txt | 07_交付文档/07_面试问答.txt |
+| 14 | 08_截图与演示 | 08_截图与演示/08_Bot演示界面.png、08_Bot演示对话与工单.png、08_演示链接与截图说明.txt |
+| 15 | 09_最终验收报告.txt | 00_管理/09_最终验收报告.txt |
+| 16 | 09_交付物清单.txt | 00_管理/09_交付物清单.txt |
+
+## 二、附加过程证据（保障可复现与可验收）
+- 00_管理/00_阻塞记录.txt、00_变更记录.txt、阶段0-5_验收.txt、final_check.py、final_check_result.json、build_final_docs.py
+- 01_调研/build_kb.py；02_PRD/02_会话流程图.png；03_原型/03_人工工作台原型.png、render_diagrams.py
+- 04_Agent搭建/run_demo.py；05_评测/eval_cases.py、run_eval.py、patch_kb.py、build_reports.py、snapshots/、config_round0-3.json、round0-3_replay.json、round3_kb_diff.txt
+- 06_数据与看板/build_dashboard_data.py、06_指标看板样例.csv、06_工单样例数据.csv
+
+## 三、全量文件清单（共 81 个，均在本项目文件夹内）
+- 00_管理/00_任务清单.txt
+- 00_管理/00_变更记录.txt
+- 00_管理/00_数据与隐私说明.txt
+- 00_管理/00_阻塞记录.txt
+- 00_管理/00_项目章程.txt
+- 00_管理/00_验收清单.txt
+- 00_管理/09_交付物清单.txt
+- 00_管理/09_最终验收报告.txt
+- 00_管理/build_final_docs.py
+- 00_管理/final_check.py
+- 00_管理/final_check_result.json
+- 00_管理/阶段0_验收.txt
+- 00_管理/阶段1_验收.txt
+- 00_管理/阶段2_验收.txt
+- 00_管理/阶段3_验收.txt
+- 00_管理/阶段4_验收.txt
+- 00_管理/阶段5_验收.txt
+- 01_调研/01_售后知识库.csv
+- 01_调研/01_场景清单.txt
+- 01_调研/01_指标口径.txt
+- 01_调研/01_知识库说明.txt
+- 01_调研/01_类目与用户画像.txt
+- 01_调研/build_kb.py
+- 02_PRD/02_PRD.md
+- 02_PRD/02_人工工作台原型说明.txt
+- 02_PRD/02_会话流程图.png
+- 02_PRD/02_会话流程图.txt
+- 02_PRD/02_工单字段表.csv
+- 02_PRD/02_转人工状态机.txt
+- 02_PRD/02_转人工规则表.csv
+- 03_原型/03_人工工作台原型.png
+- 03_原型/render_diagrams.py
+- 04_Agent搭建/04_Agent配置.txt
+- 04_Agent搭建/04_SystemPrompt.txt
+- 04_Agent搭建/04_工具调用说明.txt
+- 04_Agent搭建/04_意图列表.csv
+- 04_Agent搭建/04_演示脚本.txt
+- 04_Agent搭建/04_知识库配置.txt
+- 04_Agent搭建/04_转人工配置.txt
+- 04_Agent搭建/app.py
+- 04_Agent搭建/bot_engine.py
+- 04_Agent搭建/config.json
+- 04_Agent搭建/mock_data.json
+- 04_Agent搭建/run_demo.py
+- 05_评测/05_BadCase迭代记录.csv
+- 05_评测/05_评测报告.txt
+- 05_评测/05_评测结论与改进清单.txt
+- 05_评测/05_评测集.csv
+- 05_评测/build_reports.py
+- 05_评测/config_round0.json
+- 05_评测/config_round1.json
+- 05_评测/config_round2.json
+- 05_评测/config_round3.json
+- 05_评测/eval_cases.py
+- 05_评测/patch_kb.py
+- 05_评测/round0_replay.json
+- 05_评测/round0_results.json
+- 05_评测/round1_replay.json
+- 05_评测/round1_results.json
+- 05_评测/round2_replay.json
+- 05_评测/round2_results.json
+- 05_评测/round3_replay.json
+- 05_评测/round3_results.json
+- 05_评测/round3b_results.json
+- 05_评测/run_eval.py
+- 05_评测/snapshots/round0_bot_engine.py
+- 05_评测/snapshots/round0_kb.csv
+- 05_评测/snapshots/round1_bot_engine.py
+- 05_评测/snapshots/round2_bot_engine.py
+- 05_评测/snapshots/round3_bot_engine.py
+- 05_评测/snapshots/round3_kb_diff.txt
+- 06_数据与看板/06_工单样例数据.csv
+- 06_数据与看板/06_指标看板样例.csv
+- 06_数据与看板/build_dashboard_data.py
+- 07_交付文档/07_README.md
+- 07_交付文档/07_作品集清单.txt
+- 07_交付文档/07_简历项目写法.txt
+- 07_交付文档/07_面试问答.txt
+- 08_截图与演示/08_Bot演示对话与工单.png
+- 08_截图与演示/08_Bot演示界面.png
+- 08_截图与演示/08_演示链接与截图说明.txt

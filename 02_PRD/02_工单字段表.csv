@@ -1,0 +1,26 @@
+字段名,字段类型,是否必填,取值说明,示例（模拟）,来源,隐私级别
+ticket_id,字符串,是,工单唯一编号，格式 TK-YYYYMMDD-NNNN,TK-20261224-0001,系统生成,内部
+created_at,时间,是,工单创建时间（模拟）,2026-12-24 17:45:00,系统生成,内部
+session_id,字符串,是,来源会话编号,SESS-20261224-0001,会话系统,内部
+user_id,字符串,是,脱敏用户标识，不使用真实姓名,U-1001,模拟用户表,脱敏
+user_masked_phone,字符串,否,仅后四位或全空，禁止完整手机号,****1234,模拟用户表,脱敏
+order_id,字符串,否,会话中已确认的模拟订单号,ORD2026120001,工具查询,脱敏
+order_amount,数值,否,模拟订单实付金额（元）,89.00,模拟订单表,内部
+intent,枚举,是,LOGISTICS/RETURN/REFUND/PRODUCT/COMPLAINT/HUMAN/OTHER,COMPLAINT,意图分类,内部
+trigger_rule_id,字符串,是,02_转人工规则表.csv中的规则编号,R-02,转人工判定,内部
+trigger_reason,文本,是,触发原因摘要,提及12315投诉与法律威胁,转人工判定,内部
+risk_level,枚举,是,P0/P1/P2，决定SLA与加急,P0,转人工判定,内部
+status,枚举,是,TRIGGERED/NOTIFIED/CLAIMED/PROCESSING/PENDING_VERIFY/CLOSED/ESCALATED,NOTIFIED,状态机,内部
+assignee,字符串,否,认领人工客服标识（模拟）,AGENT-01,人工工作台,内部
+notified_at,时间,否,推送人工工作台时间,2026-12-24 17:45:02,系统生成,内部
+claimed_at,时间,否,人工认领时间,2026-12-24 17:50:10,人工工作台,内部
+sla_deadline,时间,是,按风险等级计算的模拟SLA截止时间,2026-12-24 18:15:02,系统生成,内部
+escalated_flag,布尔,是,是否发生超时升级,false,状态机,内部
+escalation_reason,文本,否,升级原因与升级对象,认领超时升级至值班主管,状态机,内部
+conversation_snapshot,文本,是,触发时最近10轮对话冻结快照（脱敏）,用户:再不处理打12315 | Bot:...,会话系统,脱敏
+cited_kb_ids,文本,否,Bot已引用的政策条目编号列表,KB-RT-001;KB-RT-004,RAG检索,内部
+resolution_note,文本,否,人工处理方案摘要,已核实物流并补发,人工工作台,内部
+verify_result,枚举,否,RESOLVED/UNRESOLVED/TIMEOUT,RESOLVED,人工工作台,内部
+closed_at,时间,否,工单关闭时间,2026-12-24 19:10:00,人工工作台,内部
+reopen_count,整数,否,待验证未解决导致的重开次数,0,人工工作台,内部
+satisfaction,枚举,否,模拟满意度评分，仅原型演示,满意,人工工作台,内部
